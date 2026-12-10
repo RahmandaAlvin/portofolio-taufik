@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taufik Sofian Siswanto — Mechanical & Electrical Drafter Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            accent: '#FF6B00',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Variabel Tema Terang */
+    :root {
+      --bg-base: #F4F6F9;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #E9EEF5;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-color: rgba(15, 23, 42, 0.1);
+      --grid-line: rgba(15, 23, 42, 0.045);
+      --nav-bg: rgba(244, 246, 249, 0.85);
+    }
+
+    /* Variabel Tema Gelap (Default) */
+    html.dark {
+      --bg-base: #090D16;
+      --bg-surface: #111827;
+      --bg-card: #121929;
+      --bg-elevated: #1A2338;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --grid-line: rgba(255, 255, 255, 0.03);
+      --nav-bg: rgba(9, 13, 22, 0.85);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.4s ease, color 0.4s ease;
+      overflow-x: hidden;
+    }
+
+    .blueprint-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    }
+
+    .theme-nav {
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    }
+
+    .theme-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+    }
+
+    .text-main { color: var(--text-primary); }
+    .text-sub { color: var(--text-secondary); }
+    .text-dim { color: var(--text-muted); }
+
+    /* Animasi Floating Badges */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-1 { animation: floatSlow 4.5s ease-in-out infinite; }
+    .float-2 { animation: floatSlow 5.2s ease-in-out 1.2s infinite; }
+    .float-3 { animation: floatSlow 4.8s ease-in-out 2.1s infinite; }
+    .float-4 { animation: floatSlow 5.5s ease-in-out 0.6s infinite; }
+
+    /* Animasi Reveal Saat Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Animasi Hero Stagger */
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-stagger.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Preloader Welcome Screen */
+    #preloader {
+      background: radial-gradient(circle at center, #11192B 0%, #070B12 100%);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #preloader.done {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .intro-fade-1 { animation: fadeUpIn 0.7s ease-out forwards; }
+    .intro-fade-2 { opacity: 0; animation: fadeUpIn 0.7s ease-out 0.2s forwards; }
+    .intro-fade-3 { opacity: 0; animation: fadeUpIn 0.7s ease-out 0.4s forwards; }
+    .intro-fade-4 { opacity: 0; animation: fadeUpIn 0.7s ease-out 0.55s forwards; }
+
+    /* Kursor Efek Typing */
+    .cursor-blink {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #FF6B00;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 0.85s infinite;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    @media print {
+      .no-print, #preloader { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .reveal, .hero-stagger { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="blueprint-grid antialiased selection:bg-[#FF6B00] selection:text-white">
+
+  <!-- OPENING / RELOAD WELCOME ANIMATION -->
+  <div id="preloader" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center select-none" translate="no">
+    <div class="intro-fade-1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/10 shadow-inner mb-7">
+      <span id="intro-dot" class="w-2 h-2 rounded-full bg-[#FF6B00] animate-pulse"></span>
+      <span class="font-mono text-xs tracking-[0.18em] text-[#FF8C38] font-medium">
+        INISIALISASI_SISTEM.CAD
+      </span>
+    </div>
+
+    <h1 class="intro-fade-2 text-3xl sm:text-5xl md:text-[52px] font-extrabold tracking-tight text-white leading-[1.15]">
+      Selamat Datang di<br />
+      <span class="bg-gradient-to-r from-[#FF6B00] via-[#FF9A3C] to-[#F59E0B] bg-clip-text text-transparent">
+        Portofolio Saya
+      </span>
+    </h1>
+
+    <p class="intro-fade-3 mt-4 font-mono text-sm sm:text-base text-slate-400 tracking-wide">
+      < Taufik Sofian Siswanto />
+    </p>
+
+    <div class="intro-fade-4 mt-10 w-full max-w-xs sm:max-w-sm">
+      <div class="w-full h-[3px] bg-white/10 rounded-full overflow-hidden">
+        <div id="loader-bar" class="h-full bg-gradient-to-r from-[#FF6B00] to-[#F59E0B] w-0 rounded-full transition-all duration-150 ease-out shadow-[0_0_12px_rgba(255,107,0,0.8)]"></div>
+      </div>
+      <div class="mt-3 flex items-center justify-between font-mono text-xs">
+        <span id="loader-status" class="text-slate-400">Memuat modul desain...</span>
+        <span id="loader-percent" class="text-[#FF8C38] font-semibold">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-40 theme-nav backdrop-blur-xl transition-colors duration-300 no-print">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" translate="no" class="font-mono text-sm md:text-base font-bold tracking-wider text-main flex items-center gap-1">
+        <span class="text-[#FF6B00]"><</span>
+        <span>PORTOFOLIO</span>
+        <span class="text-[#FF6B00]">.TAUFIK/></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-sub font-medium">
+        <a href="#tentang" class="hover:text-[#FF6B00] transition-colors">Tentang</a>
+        <a href="#bidang" class="hover:text-[#FF6B00] transition-colors">Bidang</a>
+        <a href="#portofolio" class="hover:text-[#FF6B00] transition-colors">Portofolio</a>
+        <a href="#pengalaman" class="hover:text-[#FF6B00] transition-colors">Pengalaman</a>
+        <a href="#kontak" class="hover:text-[#FF6B00] transition-colors">Kontak</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Ganti Tema" title="Ganti Tema Gelap / Terang" class="w-9 h-9 rounded-full theme-elevated flex items-center justify-center text-main hover:border-[#FF6B00] transition-all">
+          <svg id="icon-sun" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 text-slate-700 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="#kontak" class="inline-flex items-center gap-2 px-4 py-2 rounded-full theme-elevated hover:border-[#FF6B00] text-xs font-semibold text-main transition-all">
+          <span class="w-2 h-2 rounded-full bg-[#FF6B00] animate-pulse"></span>
+          Hubungi Saya
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="pt-28 pb-20 md:pt-36 md:pb-28 px-6 border-b border-black/5 dark:border-white/5 relative overflow-hidden">
+    <div class="absolute top-12 right-10 w-[420px] h-[420px] bg-[#FF6B00]/10 blur-[140px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-10 items-center relative z-10">
+      
+      <!-- KOLOM KIRI -->
+      <div class="lg:col-span-7">
+        <div class="hero-stagger font-mono text-xs tracking-[0.2em] text-sub uppercase mb-4">
+          — HALO, SAYA
+        </div>
+
+        <h1 class="hero-stagger text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-main leading-[1.08]" style="transition-delay: 80ms;">
+          Taufik <span class="text-[#FF6B00]">Sofian</span><br />
+          Siswanto
+        </h1>
+
+        <div class="hero-stagger mt-4 min-h-[32px] flex items-center font-mono text-base md:text-xl text-main font-semibold" style="transition-delay: 160ms;" translate="no">
+          <span id="typing-text"></span><span class="cursor-blink"></span>
+        </div>
+
+        <p class="hero-stagger mt-5 text-sub text-sm md:text-base max-w-xl leading-relaxed" style="transition-delay: 240ms;">
+          Lulusan S1 Teknik Mesin (Cum Laude) yang saat ini berkarier di PT Texmaco Perkasa Engineering. Berfokus pada perancangan gambar kerja mekanikal 2D/3D, desain panel elektrikal standar PUIL dan SNI, serta presisi manufaktur CNC.
+        </p>
+
+        <div class="hero-stagger mt-8 flex flex-wrap items-center gap-4 no-print" style="transition-delay: 320ms;">
+          <a href="#portofolio" class="px-6 py-3.5 rounded-xl bg-[#FF6B00] hover:bg-[#e56000] text-white font-semibold text-sm transition-all shadow-lg shadow-[#FF6B00]/25 hover:-translate-y-0.5 flex items-center gap-2">
+            Jelajahi Portofolio <span>↓</span>
+          </a>
+          <button onclick="window.print()" class="px-6 py-3.5 rounded-xl theme-elevated hover:border-[#FF6B00] text-main font-semibold text-sm transition-all hover:-translate-y-0.5">
+            Unduh CV (PDF)
+          </button>
+        </div>
+
+        <div class="hero-stagger mt-8 flex items-center gap-3 no-print" style="transition-delay: 400ms;">
+          <a href="mailto:taufiksofian17@gmail.com" title="Email" class="w-10 h-10 rounded-xl theme-elevated hover:border-[#FF6B00] flex items-center justify-center text-sub hover:text-[#FF6B00] transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </a>
+          <a href="https://wa.me/6285784206430" target="_blank" title="WhatsApp" class="w-10 h-10 rounded-xl theme-elevated hover:border-[#FF6B00] flex items-center justify-center text-sub hover:text-[#FF6B00] transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </a>
+          <a href="#pengalaman" title="Rekam Jejak" class="w-10 h-10 rounded-xl theme-elevated hover:border-[#FF6B00] flex items-center justify-center text-sub hover:text-[#FF6B00] transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN: KARTU PROFIL DENGAN 3D TILT & FLOATING BADGES -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end hero-stagger" style="transition-delay: 220ms;">
+        <div class="relative w-full max-w-[360px]" id="tilt-container">
+          
+          <div translate="no" class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl theme-card shadow-lg backdrop-blur-md absolute -left-10 top-6 z-20 float-1">
+            <span class="w-2 h-2 rounded-full bg-[#FF6B00]"></span>
+            <span class="font-mono text-xs text-main font-medium">Mechanical CAD</span>
+          </div>
+
+          <div translate="no" class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl theme-card shadow-lg backdrop-blur-md absolute -right-6 top-16 z-20 float-2">
+            <span class="text-[#FF6B00] text-xs">⚡</span>
+            <span class="font-mono text-xs text-main font-medium">Electrical Panel</span>
+          </div>
+
+          <div translate="no" class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl theme-card shadow-lg backdrop-blur-md absolute -left-9 bottom-32 z-20 float-3">
+            <span class="text-[#FF6B00] text-xs">⚙</span>
+            <span class="font-mono text-xs text-main font-medium">CNC & Fabrikasi</span>
+          </div>
+
+          <div translate="no" class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl theme-card shadow-lg backdrop-blur-md absolute -right-5 -bottom-4 z-20 float-4">
+            <span class="text-emerald-500 text-xs font-bold">✓</span>
+            <span class="font-mono text-xs text-main font-medium">KESDM / KAN Certified</span>
+          </div>
+
+          <div id="tilt-card" class="tilt-card rounded-3xl theme-card p-5 shadow-2xl relative z-10">
+            <div class="aspect-square w-full rounded-2xl overflow-hidden bg-slate-900 border border-black/10 dark:border-white/10 relative">
+              <img 
+                src="profil_awal.jpeg" 
+                alt="Taufik Sofian Siswanto" 
+                class="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
+              />
+            </div>
+
+            <div class="mt-5 text-center" translate="no">
+              <h2 class="text-lg font-bold text-main">Taufik Sofian Siswanto</h2>
+              <p class="text-xs text-sub mt-0.5">Mechanical & Electrical Drafter</p>
+
+              <div class="mt-3.5 flex items-center justify-center gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-md theme-elevated font-mono text-[11px] text-sub">
+                  Madiun, ID
+                </span>
+                <span class="px-2.5 py-1 rounded-md bg-[#FF6B00]/15 border border-[#FF6B00]/30 font-mono text-[11px] text-[#FF6B00] font-semibold">
+                  PT Texmaco
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TENTANG & BIDANG FOKUS -->
+  <section id="tentang" class="py-20 px-6 border-b border-black/5 dark:border-white/5">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start reveal">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-[#FF6B00]">01 // Profil Singkat</span>
+        <h2 class="mt-2 text-2xl md:text-3xl font-bold text-main">
+          Dari Konsep Desain hingga Instalasi Workshop.
+        </h2>
+        <p class="mt-4 text-sub text-sm md:text-base leading-relaxed">
+          Lulusan S1 Teknik Mesin Universitas Merdeka Madiun (Cum Laude, IPK 3.65) yang saat ini berkarier sebagai Mechanical & Electrical Drafter di PT Texmaco Perkasa Engineering.
+        </p>
+        <p class="mt-4 text-sub text-sm md:text-base leading-relaxed">
+          Memiliki pengalaman langsung di lini produksi mesin CNC serta perancangan panel tegangan rendah, sehingga setiap gambar teknik yang dibuat mempertimbangkan kemudahan fabrikasi (Design for Manufacturability) dan keselamatan kerja industri.
+        </p>
+      </div>
+
+      <div id="bidang" class="grid sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl theme-card hover:border-[#FF6B00]/50 hover:-translate-y-1">
+          <div class="font-mono text-xs text-[#FF6B00] mb-2">01 / MECHANICAL</div>
+          <h3 class="font-semibold text-main text-base">3D CAD & Assembly</h3>
+          <p class="mt-2 text-xs text-sub leading-relaxed">
+            Pemodelan komponen mesin, konstruksi baja, sheet metal, dan gambar kerja 2D lengkap dengan toleransi GD&T.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl theme-card hover:border-[#FF6B00]/50 hover:-translate-y-1">
+          <div class="font-mono text-xs text-[#FF6B00] mb-2">02 / ELECTRICAL</div>
+          <h3 class="font-semibold text-main text-base">Panel & Wiring Diagram</h3>
+          <p class="mt-2 text-xs text-sub leading-relaxed">
+            Perancangan single-line diagram, tata letak komponen panel kontrol, serta instalasi tegangan rendah sesuai PUIL & SNI.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl theme-card hover:border-[#FF6B00]/50 hover:-translate-y-1">
+          <div class="font-mono text-xs text-[#FF6B00] mb-2">03 / MANUFACTURING</div>
+          <h3 class="font-semibold text-main text-base">CNC & Fabrikasi Presisi</h3>
+          <p class="mt-2 text-xs text-sub leading-relaxed">
+            Pengalaman langsung mengoperasikan CNC Milling/Turning, pembacaan alat ukur presisi, dan kontrol kualitas dimensi.
+          </p>
+        </div>
+        <div class="p-5 rounded-2xl theme-card hover:border-[#FF6B00]/50 hover:-translate-y-1">
+          <div class="font-mono text-xs text-[#FF6B00] mb-2">04 / DOCUMENTATION</div>
+          <h3 class="font-semibold text-main text-base">BOM & As-Built Drawing</h3>
+          <p class="mt-2 text-xs text-sub leading-relaxed">
+            Pengelolaan daftar kebutuhan material (BOM), kontrol revisi gambar kerja, dan dokumentasi teknis lapangan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI PORTOFOLIO -->
+  <section id="portofolio" class="py-24 px-6 border-b border-black/5 dark:border-white/5">
+    <div class="max-w-6xl mx-auto reveal">
+      
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-main tracking-tight">
+          Galeri Portofolio
+        </h2>
+        <p class="mt-3 font-mono text-xs md:text-sm text-sub">
+          Eksplorasi rekam jejak saya melalui proyek, sertifikasi, dan keahlian teknis.
+        </p>
+
+        <div class="mt-8 inline-flex p-1.5 rounded-2xl theme-elevated no-print">
+          <button onclick="switchTab('proyek')" id="tab-proyek" class="tab-btn px-6 py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all bg-[#FF6B00] text-white shadow">
+            Proyek
+          </button>
+          <button onclick="switchTab('sertifikasi')" id="tab-sertifikasi" class="tab-btn px-6 py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all text-sub hover:text-main">
+            Sertifikasi (7)
+          </button>
+          <button onclick="switchTab('keahlian')" id="tab-keahlian" class="tab-btn px-6 py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all text-sub hover:text-main">
+            Keahlian
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: PROYEK -->
+      <div id="content-proyek" class="tab-content mt-12 grid md:grid-cols-3 gap-6">
+        
+        <div onclick="openModal('prj1')" class="group cursor-pointer rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1.5 overflow-hidden flex flex-col">
+          <div class="relative h-48 bg-slate-900 overflow-hidden border-b border-black/10 dark:border-white/10">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Turbin Air Mikrohidro" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/90 border border-white/15 font-mono text-[11px] text-white">
+              Mechanical Design
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-lg font-bold text-main group-hover:text-[#FF6B00] transition-colors">
+              Turbin Air Penggerak Mekanik (2 kW)
+            </h3>
+            <p class="mt-2 text-xs text-sub leading-relaxed flex-1">
+              Perancangan runner dan konstruksi dudukan turbin air skala komunitas di Desa Kresek, Madiun menggunakan material lokal yang mudah dirawat.
+            </p>
+            <div class="mt-4 pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono text-[11px] text-sub">
+              <span>SolidWorks • CFD Basic</span>
+              <span class="text-[#FF6B00] font-semibold">Detail →</span>
+            </div>
+          </div>
+        </div>
+
+        <div onclick="openModal('prj2')" class="group cursor-pointer rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1.5 overflow-hidden flex flex-col">
+          <div class="relative h-48 bg-slate-900 overflow-hidden border-b border-black/10 dark:border-white/10">
+            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="Industrial Electrical Panel" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/90 border border-white/15 font-mono text-[11px] text-white">
+              Electrical Drafting
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-lg font-bold text-main group-hover:text-[#FF6B00] transition-colors">
+              Desain Panel Kontrol & Wiring Industri
+            </h3>
+            <p class="mt-2 text-xs text-sub leading-relaxed flex-1">
+              Pembuatan single-line diagram, layout komponen panel tegangan rendah, dan jalur kabel mesin produksi sesuai standar PUIL & SNI.
+            </p>
+            <div class="mt-4 pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono text-[11px] text-sub">
+              <span>AutoCAD • PUIL / SNI</span>
+              <span class="text-[#FF6B00] font-semibold">Detail →</span>
+            </div>
+          </div>
+        </div>
+
+        <div onclick="openModal('prj3')" class="group cursor-pointer rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1.5 overflow-hidden flex flex-col">
+          <div class="relative h-48 bg-slate-900 overflow-hidden border-b border-black/10 dark:border-white/10">
+            <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=800&q=80" alt="CNC Precision Part" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/90 border border-white/15 font-mono text-[11px] text-white">
+              CNC & Fabrikasi
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h3 class="text-lg font-bold text-main group-hover:text-[#FF6B00] transition-colors">
+              Manufaktur Komponen Presisi CNC (±0.02mm)
+            </h3>
+            <p class="mt-2 text-xs text-sub leading-relaxed flex-1">
+              Fabrikasi komponen mesin produksi menggunakan CNC Milling & Turning dengan optimasi toolpath yang meningkatkan output harian sebesar 18%.
+            </p>
+            <div class="mt-4 pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono text-[11px] text-sub">
+              <span>CNC Milling • ISO 2768-mK</span>
+              <span class="text-[#FF6B00] font-semibold">Detail →</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 2: SERTIFIKASI (7 SERTIFIKAT - 4 JPEG & 3 PNG - URUT TAHUN TERBARU 2026 KE 2023) -->
+      <div id="content-sertifikasi" class="tab-content hidden mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- 1. Ketua Grup Pembangunan & Pemasangan Tegangan Rendah (2026 - .jpeg) -->
+        <div onclick="openCertModal('cert1')" class="group cursor-pointer rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 bg-slate-100 dark:bg-slate-900 overflow-hidden border-b border-black/10 dark:border-white/10 p-2">
+              <img src="Ketua_Grup_Pembangunan_depan.jpeg" alt="Ketua Grup Pembangunan Tegangan Rendah" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#FF6B00] font-mono text-[10px] font-bold text-white shadow">
+                2026 • AKTIF
+              </span>
+              <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-slate-900/85 border border-white/15 font-mono text-[10px] text-white">
+                2 Sisi
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-[11px] text-[#FF6B00] font-semibold">PT SEKEMA • KESDM & KAN</div>
+              <h3 class="mt-1 text-base font-bold text-main group-hover:text-[#FF6B00] transition-colors leading-snug">
+                Ketua Grup Pembangunan & Pemasangan Tegangan Rendah
+              </h3>
+              <p class="mt-1.5 font-mono text-[11px] text-sub">No. Reg: 47296.1.2026</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono text-[11px]">
+            <span class="text-emerald-500 font-semibold">● Terverifikasi</span>
+            <span class="text-[#FF6B00] font-semibold group-hover:translate-x-0.5 transition-transform">Lihat Full →</span>
+          </div>
+        </div>
+
+        <!-- 2. Surveyor / Drafter Elektrikal (2026 - .jpeg) -->
+        <div onclick="openCertModal('cert2')" class="group cursor-pointer rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 bg-slate-100 dark:bg-slate-900 overflow-hidden border-b border-black/10 dark:border-white/10 p-2">
+              <img src="Surveyor_Drafter_Elektrikal_depan.jpeg" alt="Surveyor Drafter Elektrikal" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#FF6B00] font-mono text-[10px] font-bold text-white shadow">
+                2026 • AKTIF
+              </span>
+              <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-slate-900/85 border border-white/15 font-mono text-[10px] text-white">
+                2 Sisi
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-[11px] text-[#FF6B00] font-semibold">PT SEKEMA • KESDM & KAN</div>
+              <h3 class="mt-1 text-base font-bold text-main group-hover:text-[#FF6B00] transition-colors leading-snug">
+                Surveyor / Drafter Elektrikal
+              </h3>
+              <p class="mt-1.5 font-mono text-[11px] text-sub">No. Reg: 47312.1.2026</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono text-[11px]">
+            <span class="text-emerald-500 font-semibold">● Terverifikasi</span>
+            <span class="text-[#FF6B00] font-semibold group-hover:translate-x-0.5 transition-transform">Lihat Full →</span>
+          </div>
+        </div>
+
+        <!-- 3. Surveyor / Drafter Mekanikal (2026 - .jpeg) -->
+        <div onclick="openCertModal('cert3')" class="group cursor-pointer rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 bg-slate-100 dark:bg-slate-900 overflow-hidden border-b border-black/10 dark:border-white/10 p-2">
+              <img src="Surveyor_Drafter_Mekanikal_depan.jpeg" alt="Surveyor Drafter Mekanikal" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#FF6B00] font-mono text-[10px] font-bold text-white shadow">
+                2026 • AKTIF
+              </span>
+              <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-slate-900/85 border border-white/15 font-mono text-[10px] text-white">
+                2 Sisi
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-[11px] text-[#FF6B00] font-semibold">PT SEKEMA • KESDM & KAN</div>
+              <h3 class="mt-1 text-base font-bold text-main group-hover:text-[#FF6B00] transition-colors leading-snug">
+                Surveyor / Drafter Mekanikal
+              </h3>
+              <p class="mt-1.5 font-mono text-[11px] text-sub">No. Reg: 47311.1.2026</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono text-[11px]">
+            <span class="text-emerald-500 font-semibold">● Terverifikasi</span>
+            <span class="text-[#FF6B00] font-semibold group-hover:translate-x-0.5 transition-transform">Lihat Full →</span>
+          </div>
+        </div>
+
+        <!-- 4. Diklat Pra-POP Pengawas Operasional Pertama (2025 - .jpeg) -->
+        <div onclick="openCertModal('cert4')" class="group cursor-pointer rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 bg-slate-100 dark:bg-slate-900 overflow-hidden border-b border-black/10 dark:border-white/10 p-2">
+              <img src="Sertifikat_Diklat_Pra-POP_depan.jpeg" alt="Diklat Pra-POP" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-800 font-mono text-[10px] font-bold text-white shadow">
+                JUN 2025
+              </span>
+              <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-slate-900/85 border border-white/15 font-mono text-[10px] text-white">
+                2 Sisi
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-[11px] text-sub font-semibold">MINERS EDUCATION • K3</div>
+              <h3 class="mt-1 text-base font-bold text-main group-hover:text-[#FF6B00] transition-colors leading-snug">
+                Diklat Pra-POP (Pengawas Operasional Pertama)
+              </h3>
+              <p class="mt-1.5 font-mono text-[11px] text-sub">No: 014/ME/DPPOP-YGY/VI/2025</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono text-[11px]">
+            <span class="text-sub">8 Unit Kompetensi K3</span>
+            <span class="text-[#FF6B00] font-semibold group-hover:translate-x-0.5 transition-transform">Lihat Full →</span>
+          </div>
+        </div>
+
+        <!-- 5. Workshop Temu UKMK dan Promosi Sawit Baik (2025 - .png) -->
+        <div onclick="openCertModal('cert5')" class="group cursor-pointer rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 bg-slate-100 dark:bg-slate-900 overflow-hidden border-b border-black/10 dark:border-white/10 p-2">
+              <img src="Sertifikat Workshop Temu UKMK dan Promosi Sawit.png" alt="Workshop Sawit Baik 2025" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-800 font-mono text-[10px] font-bold text-white shadow">
+                MEI 2025
+              </span>
+              <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-slate-900/85 border border-white/15 font-mono text-[10px] text-white">
+                1 Halaman
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-[11px] text-sub font-semibold">BPDP • SAWIT INDONESIA</div>
+              <h3 class="mt-1 text-base font-bold text-main group-hover:text-[#FF6B00] transition-colors leading-snug">
+                Workshop Temu UKMK & Promosi Sawit Baik 2025
+              </h3>
+              <p class="mt-1.5 font-mono text-[11px] text-sub">Madiun, 23–24 Mei 2025</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono text-[11px]">
+            <span class="text-sub">Peserta Inovasi Produk</span>
+            <span class="text-[#FF6B00] font-semibold group-hover:translate-x-0.5 transition-transform">Lihat Full →</span>
+          </div>
+        </div>
+
+        <!-- 6. Desiminasi Turbin Air Desa Kresek (2023 - .png) -->
+        <div onclick="openCertModal('cert6')" class="group cursor-pointer rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 bg-slate-100 dark:bg-slate-900 overflow-hidden border-b border-black/10 dark:border-white/10 p-2">
+              <img src="Sertifikat Apresiasi Kegiatan Desiminasi Turbin Air.png" alt="Desiminasi Turbin Air" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-800 font-mono text-[10px] font-bold text-white shadow">
+                NOV 2023
+              </span>
+              <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-slate-900/85 border border-white/15 font-mono text-[10px] text-white">
+                1 Halaman
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-[11px] text-sub font-semibold">FAKULTAS TEKNIK • UNMER MADIUN</div>
+              <h3 class="mt-1 text-base font-bold text-main group-hover:text-[#FF6B00] transition-colors leading-snug">
+                Apresiasi Kegiatan Desiminasi Turbin Air
+              </h3>
+              <p class="mt-1.5 font-mono text-[11px] text-sub">No: 002/PP.08/SMN.TEK/XI2023</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono text-[11px]">
+            <span class="text-sub">Desa Kresek, Madiun</span>
+            <span class="text-[#FF6B00] font-semibold group-hover:translate-x-0.5 transition-transform">Lihat Full →</span>
+          </div>
+        </div>
+
+        <!-- 7. Pertamuda Workshop Series #2 (2023 - .png) -->
+        <div onclick="openCertModal('cert7')" class="group cursor-pointer rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 bg-slate-100 dark:bg-slate-900 overflow-hidden border-b border-black/10 dark:border-white/10 p-2">
+              <img src="Sertifikat Pertamuda Workshop Series.png" alt="Pertamuda Workshop Series #2" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-800 font-mono text-[10px] font-bold text-white shadow">
+                SEP 2023
+              </span>
+              <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-slate-900/85 border border-white/15 font-mono text-[10px] text-white">
+                1 Halaman
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="font-mono text-[11px] text-sub font-semibold">PT PERTAMINA (PERSERO)</div>
+              <h3 class="mt-1 text-base font-bold text-main group-hover:text-[#FF6B00] transition-colors leading-snug">
+                Pertamuda Workshop Series #2 (Seed & Scale)
+              </h3>
+              <p class="mt-1.5 font-mono text-[11px] text-sub">21 September 2023</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono text-[11px]">
+            <span class="text-sub">Peserta Workshop</span>
+            <span class="text-[#FF6B00] font-semibold group-hover:translate-x-0.5 transition-transform">Lihat Full →</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 3: KEAHLIAN (LOGO SOFTWARE ASLI + SPESIFIKASI TEKNIS OPSI 2 SERAGAM) -->
+      <div id="content-keahlian" class="tab-content hidden mt-12 space-y-8">
+
+        <!-- BARIS 1: SOFTWARE UTAMA (LOGO ASLI DARI FOLDER) -->
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[#FF6B00] mb-4 text-center md:text-left">
+            // Software & CAD Tools
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+            
+            <!-- SolidWorks -->
+            <div class="group rounded-2xl theme-card hover:border-red-500/60 hover:-translate-y-1 p-5 flex flex-col items-center text-center">
+              <div class="w-16 h-16 rounded-2xl bg-white border border-black/10 p-2.5 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform overflow-hidden">
+                <img src="solidworks.jpg" alt="Logo SolidWorks" class="w-full h-full object-contain" />
+              </div>
+              <h4 class="mt-3 text-sm font-bold text-main">SolidWorks</h4>
+              <span class="mt-1 font-mono text-[11px] text-sub">3D Part & Assembly</span>
+            </div>
+
+            <!-- Autodesk Inventor -->
+            <div class="group rounded-2xl theme-card hover:border-amber-500/60 hover:-translate-y-1 p-5 flex flex-col items-center text-center">
+              <div class="w-16 h-16 rounded-2xl bg-white border border-black/10 p-2.5 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform overflow-hidden">
+                <img src="inventor.png" alt="Logo Autodesk Inventor" class="w-full h-full object-contain" />
+              </div>
+              <h4 class="mt-3 text-sm font-bold text-main">Autodesk Inventor</h4>
+              <span class="mt-1 font-mono text-[11px] text-sub">Mechanical 3D CAD</span>
+            </div>
+
+            <!-- AutoCAD -->
+            <div class="group rounded-2xl theme-card hover:border-rose-500/60 hover:-translate-y-1 p-5 flex flex-col items-center text-center">
+              <div class="w-16 h-16 rounded-2xl bg-white border border-black/10 p-2.5 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform overflow-hidden">
+                <img src="autocad.jpg" alt="Logo AutoCAD" class="w-full h-full object-contain" />
+              </div>
+              <h4 class="mt-3 text-sm font-bold text-main">AutoCAD 2D/3D</h4>
+              <span class="mt-1 font-mono text-[11px] text-sub">Drafting & Electrical</span>
+            </div>
+
+            <!-- CNC & CAM -->
+            <div class="group rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1 p-5 flex flex-col items-center text-center">
+              <div class="w-16 h-16 rounded-2xl bg-white border border-black/10 p-2.5 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform overflow-hidden">
+                <img src="cnc.jpg" alt="Logo CNC" class="w-full h-full object-contain" />
+              </div>
+              <h4 class="mt-3 text-sm font-bold text-main">CNC Control</h4>
+              <span class="mt-1 font-mono text-[11px] text-sub">Milling & Turning</span>
+            </div>
+
+            <!-- BOM & Excel -->
+            <div class="group rounded-2xl theme-card hover:border-emerald-500/60 hover:-translate-y-1 p-5 flex flex-col items-center text-center col-span-2 sm:col-span-1">
+              <div class="w-16 h-16 rounded-2xl bg-white border border-black/10 p-2.5 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform overflow-hidden">
+                <img src="excel.jpg" alt="Logo Excel BOM" class="w-full h-full object-contain" />
+              </div>
+              <h4 class="mt-3 text-sm font-bold text-main">BOM & Dokumentasi</h4>
+              <span class="mt-1 font-mono text-[11px] text-sub">As-Built & QC Sheet</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- BARIS 2: 3 KATEGORI KEAHLIAN TEKNIS (OPSI 2 — 100% SERAGAM & MINIMALIS) -->
+        <div class="grid md:grid-cols-3 gap-6">
+          
+          <!-- SPEC 01 -->
+          <div class="rounded-2xl theme-card hover:border-[#FF6B00]/50 p-6">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] flex items-center justify-center font-mono text-xs font-bold">
+                01
+              </div>
+              <div>
+                <div class="font-mono text-[11px] text-[#FF6B00]">SPEC 01</div>
+                <h3 class="text-base font-bold text-main">3D CAD & Engineering</h3>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl theme-elevated text-xs text-main">
+                <span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>
+                <span>SolidWorks (Part & Assembly)</span>
+              </div>
+              <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl theme-elevated text-xs text-main">
+                <span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>
+                <span>Autodesk Inventor</span>
+              </div>
+              <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl theme-elevated text-xs text-main">
+                <span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>
+                <span>Sheet Metal & Struktur Baja</span>
+              </div>
+              <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl theme-elevated text-xs text-main">
+                <span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>
+                <span>CFD & Stress Simulation Basic</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SPEC 02 -->
+          <div class="rounded-2xl theme-card hover:border-[#FF6B00]/50 p-6">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] flex items-center justify-center font-mono text-xs font-bold">
+                02
+              </div>
+              <div>
+                <div class="font-mono text-[11px] text-[#FF6B00]">SPEC 02</div>
+                <h3 class="text-base font-bold text-main">2D Drafting & Electrical</h3>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl theme-elevated text-xs text-main">
+                <span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>
+                <span>AutoCAD 2D / 3D Electrical</span>
+              </div>
+              <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl theme-elevated text-xs text-main">
+                <span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>
+                <span>Panel Layout & Single-Line Diagram</span>
+              </div>
+              <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl theme-elevated text-xs text-main">
+                <span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>
+                <span>Standar Kelistrikan PUIL & SNI</span>
+              </div>
+              <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl theme-elevated text-xs text-main">
+                <span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>
+                <span>Instalasi Tegangan Rendah (LV)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SPEC 03 -->
+          <div class="rounded-2xl theme-card hover:border-[#FF6B00]/50 p-6">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] flex items-center justify-center font-mono text-xs font-bold">
+                03
+              </div>
+              <div>
+                <div class="font-mono text-[11px] text-[#FF6B00]">SPEC 03</div>
+                <h3 class="text-base font-bold text-main">Manufacturing & Workshop</h3>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl theme-elevated text-xs text-main">
+                <span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>
+                <span>CNC Milling & Turning Operation</span>
+              </div>
+              <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl theme-elevated text-xs text-main">
+                <span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>
+                <span>GD&T (ISO 2768-mK)</span>
+              </div>
+              <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl theme-elevated text-xs text-main">
+                <span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>
+                <span>Welding SMAW & Fabrikasi</span>
+              </div>
+              <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl theme-elevated text-xs text-main">
+                <span class="w-2 h-2 rounded-full bg-[#FF6B00] shrink-0"></span>
+                <span>BOM, Metrology & Quality Control</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PENGALAMAN KERJA -->
+  <!-- PENGALAMAN KERJA (VERTICAL ENGINEERING TIMELINE) -->
+  <section id="pengalaman" class="py-24 px-6 border-b border-black/5 dark:border-white/5 relative">
+    <div class="max-w-5xl mx-auto reveal">
+      
+      <!-- Header Section -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-[#FF6B00]">03 // Rekam Jejak</span>
+          <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-main tracking-tight">
+            Pengalaman Industri
+          </h2>
+        </div>
+        <p class="text-xs md:text-sm text-sub max-w-md">
+          Perjalanan karier dari lantai produksi mesin CNC hingga perancangan gambar teknik mekanikal & elektrikal bersertifikasi.
+        </p>
+      </div>
+
+      <!-- Timeline Wrapper -->
+      <div class="relative border-l-2 border-black/10 dark:border-white/10 ml-3 md:ml-6 space-y-10">
+
+        <!-- ITEM 1: PT TEXMACO (AKTIF) -->
+        <div class="relative pl-8 md:pl-12 group">
+          <!-- Node Titik Aktif dengan Efek Ping -->
+          <span class="absolute -left-[9px] top-1.5 flex h-4 w-4 items-center justify-center">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF6B00] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#FF6B00] ring-4 ring-[#090D16]"></span>
+          </span>
+
+          <div class="rounded-2xl theme-card p-6 md:p-7 hover:border-[#FF6B00]/60 transition-all shadow-lg">
+            <div class="grid md:grid-cols-12 gap-6 items-start">
+              
+              <!-- Kolom Kiri: Waktu & Lokasi -->
+              <!-- Kolom Kiri: Waktu & Lokasi -->
+              <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-black/10 dark:border-white/10 pb-4 md:pb-0 md:pr-5">
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#FF6B00]/15 text-[#FF6B00] font-mono text-xs font-bold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#FF6B00]"></span>
+                  FEB 2026 — SEKARANG
+                </div>
+                <div class="mt-3 font-mono text-xs text-sub">
+                  Status: <span class="text-main font-semibold">Full-Time Engineer</span>
+                </div>
+                <div class="mt-1 font-mono text-xs text-dim">
+                  Lokasi: Kaliwungu, Jawa Tengah
+                </div>
+              </div>
+
+              <!-- Kolom Kanan: Peran & Kontribusi -->
+              <div class="md:col-span-8">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-xl font-extrabold text-main group-hover:text-[#FF6B00] transition-colors">
+                    PT Texmaco Perkasa Engineering
+                  </h3>
+                </div>
+                <p class="font-mono text-xs md:text-sm text-[#FF6B00] font-semibold mt-0.5">
+                  Mechanical & Electrical Drafter Engineer
+                </p>
+
+                <p class="mt-3.5 text-xs md:text-sm text-sub leading-relaxed">
+                  Bertanggung jawab menerjemahkan kebutuhan teknis proyek menjadi gambar kerja manufaktur (2D/3D) serta skematik panel elektrikal yang presisi sesuai standar <strong class="text-main">PUIL & SNI</strong>.
+                </p>
+
+                <!-- Highlight Poin Tanpa Kesan Kaku -->
+                <div class="mt-4 grid sm:grid-cols-2 gap-2.5 text-xs text-main">
+                  <div class="p-2.5 rounded-xl theme-elevated flex items-start gap-2.5">
+                    <span class="text-[#FF6B00] font-bold">▸</span>
+                    <span>Desain layout panel kontrol, single-line & wiring diagram industri.</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl theme-elevated flex items-start gap-2.5">
+                    <span class="text-[#FF6B00] font-bold">▸</span>
+                    <span>Kontrol revisi gambar kerja, Bill of Materials (BOM) & as-built drawing.</span>
+                  </div>
+                </div>
+
+                <!-- Tag Skills -->
+                <div class="mt-4 pt-4 border-t border-black/10 dark:border-white/10 flex flex-wrap gap-2 font-mono text-[11px]">
+                  <span class="px-2.5 py-1 rounded-md theme-elevated text-sub">AutoCAD Electrical</span>
+                  <span class="px-2.5 py-1 rounded-md theme-elevated text-sub">SolidWorks</span>
+                  <span class="px-2.5 py-1 rounded-md theme-elevated text-sub">Standar PUIL/SNI</span>
+                  <span class="px-2.5 py-1 rounded-md theme-elevated text-sub">DFM & BOM</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 2: PT RAJAWALI I -->
+        <div class="relative pl-8 md:pl-12 group">
+          <span class="absolute -left-[8px] top-2 h-3.5 w-3.5 rounded-full bg-slate-600 group-hover:bg-[#FF6B00] transition-colors ring-4 ring-[#090D16]"></span>
+
+          <div class="rounded-2xl theme-card p-6 md:p-7 hover:border-[#FF6B00]/50 transition-all">
+            <div class="grid md:grid-cols-12 gap-6 items-start">
+              
+              <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-black/10 dark:border-white/10 pb-4 md:pb-0 md:pr-5">
+                <div class="inline-block px-2.5 py-1 rounded-md theme-elevated font-mono text-xs text-sub font-semibold">
+                  JUL — AGU 2024
+                </div>
+                <div class="mt-3 font-mono text-xs text-sub">
+                  Status: <span class="text-main font-semibold">Magang Industri</span>
+                </div>
+                <div class="mt-1 font-mono text-xs text-dim">
+                  Lokasi: Madiun, Jawa Timur
+                </div>
+              </div>
+
+              <div class="md:col-span-8">
+                <h3 class="text-lg md:text-xl font-bold text-main group-hover:text-[#FF6B00] transition-colors">
+                  PT Rajawali I — PG Rejo Agung Baru
+                </h3>
+                <p class="font-mono text-xs text-sub mt-0.5">
+                  Maintenance & Utility Engineering Intern
+                </p>
+
+                <p class="mt-3 text-xs md:text-sm text-sub leading-relaxed">
+                  Terlibat langsung dalam inspeksi lapangan dan *preventive maintenance* pada unit mesin giling tebu serta sistem utilitas *boiler* bertekanan tinggi selama musim giling pabrik.
+                </p>
+
+                <div class="mt-4 pt-4 border-t border-black/10 dark:border-white/10 flex flex-wrap gap-2 font-mono text-[11px]">
+                  <span class="px-2.5 py-1 rounded-md theme-elevated text-sub">Preventive Maintenance</span>
+                  <span class="px-2.5 py-1 rounded-md theme-elevated text-sub">Boiler & Steam Utility</span>
+                  <span class="px-2.5 py-1 rounded-md theme-elevated text-sub">Inspeksi Mekanik</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 3: CV SUMBER PANGESTU MANDIRI -->
+        <div class="relative pl-8 md:pl-12 group">
+          <span class="absolute -left-[8px] top-2 h-3.5 w-3.5 rounded-full bg-slate-600 group-hover:bg-[#FF6B00] transition-colors ring-4 ring-[#090D16]"></span>
+
+          <div class="rounded-2xl theme-card p-6 md:p-7 hover:border-[#FF6B00]/50 transition-all">
+            <div class="grid md:grid-cols-12 gap-6 items-start">
+              
+              <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-black/10 dark:border-white/10 pb-4 md:pb-0 md:pr-5">
+                <div class="inline-block px-2.5 py-1 rounded-md theme-elevated font-mono text-xs text-sub font-semibold">
+                  JUN 2021 — FEB 2023
+                </div>
+                <div class="mt-3 font-mono text-xs text-sub">
+                  Durasi: <span class="text-main font-semibold">1 Tahun 9 Bulan</span>
+                </div>
+                <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 font-mono text-[11px] text-emerald-400 font-bold">
+                  ↑ +18% Output Produksi
+                </div>
+              </div>
+
+              <div class="md:col-span-8">
+                <h3 class="text-lg md:text-xl font-bold text-main group-hover:text-[#FF6B00] transition-colors">
+                  CV Sumber Pangestu Mandiri
+                </h3>
+                <p class="font-mono text-xs text-sub mt-0.5">
+                  CNC Machinist & Fabrication Specialist
+                </p>
+
+                <p class="mt-3 text-xs md:text-sm text-sub leading-relaxed">
+                  Mengoperasikan mesin <strong class="text-main">CNC Milling & Turning</strong> untuk memproduksi komponen logam presisi, sekaligus melakukan kontrol kualitas dimensi menggunakan *micrometer*, *caliper*, dan *thread gauge*. Berhasil menaikkan efisiensi output harian sebesar <strong class="text-main">18%</strong> lewat optimasi *jig* pencekaman dan urutan pahat.
+                </p>
+
+                <div class="mt-4 pt-4 border-t border-black/10 dark:border-white/10 flex flex-wrap gap-2 font-mono text-[11px]">
+                  <span class="px-2.5 py-1 rounded-md theme-elevated text-sub">CNC Milling & Turning</span>
+                  <span class="px-2.5 py-1 rounded-md theme-elevated text-sub">Precision Metrology</span>
+                  <span class="px-2.5 py-1 rounded-md theme-elevated text-sub">Toolpath Optimization</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK & FOOTER -->
+  <footer id="kontak" class="py-20 px-6">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <span class="font-mono text-xs uppercase tracking-widest text-[#FF6B00]">04 // Kontak</span>
+      <h2 class="mt-2 text-3xl md:text-4xl font-extrabold text-main">Diskusi Proyek atau Peluang Kerja</h2>
+      <p class="mt-3 text-sub text-sm max-w-lg mx-auto">
+        Terbuka untuk diskusi teknis, kebutuhan jasa mechanical/electrical drafting, maupun kolaborasi proyek manufaktur.
+      </p>
+
+      <div class="mt-8 grid sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+        <a href="mailto:taufiksofian17@gmail.com" class="p-5 rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1 text-left">
+          <div class="font-mono text-[11px] text-sub">EMAIL</div>
+          <div class="mt-1 text-sm font-semibold text-main">taufiksofian17@gmail.com</div>
+        </a>
+        <a href="https://wa.me/6285784206430" target="_blank" class="p-5 rounded-2xl theme-card hover:border-[#FF6B00]/60 hover:-translate-y-1 text-left">
+          <div class="font-mono text-[11px] text-sub">WHATSAPP / TELEPON</div>
+          <div class="mt-1 text-sm font-semibold text-main">+62 857-8420-6430</div>
+        </a>
+      </div>
+
+      <div class="mt-16 pt-8 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-dim" translate="no">
+        <div>© 2026 Taufik Sofian Siswanto, S.T.</div>
+        <div>Madiun, Jawa Timur • Indonesia</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL PROYEK -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print" onclick="closeModal(event)">
+    <div class="theme-card rounded-2xl max-w-lg w-full p-6 md:p-8 relative shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="hideModal()" class="absolute top-5 right-5 text-sub hover:text-main font-mono text-sm">✕</button>
+      <span id="modal-tag" class="px-2.5 py-1 rounded-md bg-[#FF6B00]/15 text-[#FF6B00] font-mono text-[11px] font-semibold"></span>
+      <h3 id="modal-title" class="mt-3 text-xl font-bold text-main"></h3>
+      <p id="modal-desc" class="mt-3 text-sm text-sub leading-relaxed"></p>
+      
+      <div class="mt-5 p-4 rounded-xl theme-elevated space-y-2 font-mono text-xs">
+        <div class="flex justify-between">
+          <span class="text-sub">Peran:</span>
+          <span id="modal-role" class="text-main font-medium"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-sub">Spesifikasi / Output:</span>
+          <span id="modal-spec" class="text-[#FF6B00] font-semibold"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-sub">Tools & Standar:</span>
+          <span id="modal-tools" class="text-main font-medium"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FULL SERTIFIKAT (LIGHTBOX VIEWER DEPAN & BELAKANG) -->
+  <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6 no-print" onclick="closeCertModal(event)">
+    <div class="theme-card rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      
+      <!-- Header Modal Sertifikat -->
+      <div class="px-5 py-4 border-b border-black/10 dark:border-white/10 flex items-center justify-between gap-4">
+        <div>
+          <span id="cert-modal-issuer" class="font-mono text-[11px] text-[#FF6B00] font-semibold uppercase"></span>
+          <h3 id="cert-modal-title" class="text-base sm:text-lg font-bold text-main leading-tight"></h3>
+        </div>
+        <button onclick="hideCertModal()" class="w-9 h-9 rounded-xl theme-elevated hover:border-[#FF6B00] flex items-center justify-center text-sub hover:text-main font-mono text-base shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Tombol Switch Depan / Belakang (Muncul otomatis jika sertifikat punya 2 sisi) -->
+      <div id="cert-side-switcher" class="px-5 py-2.5 bg-black/5 dark:bg-white/[0.02] border-b border-black/10 dark:border-white/10 flex items-center justify-center gap-3">
+        <button id="btn-cert-front" onclick="switchCertSide('front')" class="px-4 py-1.5 rounded-lg font-mono text-xs font-semibold transition-all bg-[#FF6B00] text-white shadow">
+          Halaman Depan
+        </button>
+        <button id="btn-cert-back" onclick="switchCertSide('back')" class="px-4 py-1.5 rounded-lg font-mono text-xs font-semibold transition-all theme-elevated text-sub hover:text-main">
+          Halaman Belakang (Unit Kompetensi)
+        </button>
+      </div>
+
+      <!-- Area Gambar Full Sertifikat -->
+      <div class="flex-1 overflow-auto bg-slate-200/70 dark:bg-slate-950/90 p-3 sm:p-5 flex items-center justify-center">
+        <img id="cert-modal-img" src="" alt="Full Sertifikat" class="max-w-full max-h-[64vh] w-auto h-auto object-contain rounded-lg shadow-xl border border-black/10 dark:border-white/10" />
+      </div>
+
+      <!-- Footer Info Sertifikat -->
+      <div class="px-5 py-3 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-sub">
+        <span id="cert-modal-no"></span>
+        <span id="cert-modal-date" class="text-[#FF6B00] font-semibold"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT INTERAKTIF, TEMA & ANIMASI -->
+  <script>
+    // 1. TOGGLE TEMA GELAP / TERANG (DEFAULT: GELAP)
+    function toggleTheme() {
+      const html = document.documentElement;
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.classList.add('dark');
+        sun.classList.remove('hidden');
+        moon.classList.add('hidden');
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.remove('dark');
+      document.getElementById('icon-sun').classList.add('hidden');
+      document.getElementById('icon-moon').classList.remove('hidden');
+    }
+
+    // 2. ANIMASI WELCOME SCREEN
+    window.addEventListener('DOMContentLoaded', () => {
+      let progress = 0;
+      const bar = document.getElementById('loader-bar');
+      const percent = document.getElementById('loader-percent');
+      const statusText = document.getElementById('loader-status');
+      const dot = document.getElementById('intro-dot');
+      const preloader = document.getElementById('preloader');
+
+      document.body.style.overflow = 'hidden';
+
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 4) + 2;
+
+        if (progress < 35) {
+          statusText.textContent = 'Memuat modul 3D CAD...';
+        } else if (progress < 70) {
+          statusText.textContent = 'Kalibrasi standar PUIL & SNI...';
+        } else if (progress < 100) {
+          statusText.textContent = 'Menyiapkan galeri portofolio...';
+        }
+
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(interval);
+          bar.style.width = '100%';
+          percent.textContent = '100%';
+          statusText.textContent = 'Sistem siap!';
+          statusText.classList.replace('text-slate-400', 'text-emerald-400');
+          dot.classList.replace('bg-[#FF6B00]', 'bg-emerald-400');
+
+          setTimeout(() => {
+            preloader.classList.add('done');
+            document.body.style.overflow = '';
+
+            document.querySelectorAll('.hero-stagger').forEach(el => {
+              el.classList.add('show');
+            });
+            startTyping();
+          }, 750);
+        } else {
+          bar.style.width = progress + '%';
+          percent.textContent = progress + '%';
+        }
+      }, 65);
+    });
+
+    // 3. EFEK 3D TILT PADA KARTU PROFIL
+    const tiltContainer = document.getElementById('tilt-container');
+    const tiltCard = document.getElementById('tilt-card');
+
+    if (tiltContainer && tiltCard) {
+      tiltContainer.addEventListener('mousemove', (e) => {
+        const rect = tiltContainer.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+
+        tiltCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+
+      tiltContainer.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      });
+    }
+
+    // 4. EFEK TYPING HERO
+    const roles = [
+      "Mechanical & Electrical Drafter Engineer",
+      "S1 Teknik Mesin — Cum Laude (IPK 3.65)",
+      "3D CAD Modeling & CNC Manufacturing"
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+
+    function startTyping() {
+      const target = document.getElementById('typing-text');
+      const currentText = roles[roleIdx];
+
+      if (isDeleting) {
+        target.textContent = currentText.substring(0, charIdx - 1);
+        charIdx--;
+      } else {
+        target.textContent = currentText.substring(0, charIdx + 1);
+        charIdx++;
+      }
+
+      let speed = isDeleting ? 30 : 55;
+
+      if (!isDeleting && charIdx === currentText.length) {
+        speed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        speed = 350;
+      }
+
+      setTimeout(startTyping, speed);
+    }
+
+    // 5. SCROLL REVEAL ANIMATION
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 6. TAB SWITCHER GALERI PORTOFOLIO
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('content-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-[#FF6B00]', 'text-white', 'shadow');
+        btn.classList.add('text-sub');
+      });
+
+      const activeBtn = document.getElementById('tab-' + tabName);
+      activeBtn.classList.remove('text-sub');
+      activeBtn.classList.add('bg-[#FF6B00]', 'text-white', 'shadow');
+    }
+
+    // 7. MODAL DETAIL PROYEK
+    const projectDetails = {
+      prj1: {
+        tag: 'MECHANICAL DESIGN • 2024',
+        title: 'Turbin Air Penggerak Mekanik (2 kW)',
+        desc: 'Perancangan dan instalasi turbin air mikrohidro di Desa Kresek, Madiun untuk mendukung kebutuhan penggerak mekanik pertanian warga. Desain difokuskan pada kemudahan fabrikasi memakai material lokal serta perawatan berkala yang sederhana.',
+        role: 'Lead Designer & Fabrication',
+        spec: 'Prototype 2 kW Installed',
+        tools: 'SolidWorks, CFD Basic'
+      },
+      prj2: {
+        tag: 'ELECTRICAL DRAFTING • 2026',
+        title: 'Desain Panel Kontrol & Wiring Industri',
+        desc: 'Penyusunan gambar kerja kelistrikan meliputi single-line diagram, penataan komponen dalam box panel, serta jalur pengkabelan mesin industri agar aman dan mudah saat troubleshooting.',
+        role: 'Electrical Drafter',
+        spec: 'Low Voltage Control Panel',
+        tools: 'AutoCAD, Standar PUIL & SNI'
+      },
+      prj3: {
+        tag: 'CNC & FABRIKASI • 2021—2023',
+        title: 'Manufaktur Komponen Presisi CNC',
+        desc: 'Produksi komponen mekanik batch menengah dengan toleransi ketat ±0.02 mm menggunakan mesin CNC Milling & Turning, disertai optimasi jig/fixture dan urutan pemakanan.',
+        role: 'CNC Operator & QC',
+        spec: 'Toleransi ±0.02 mm (+18% Output)',
+        tools: 'CNC Milling/Turning, ISO 2768-mK'
+      }
+    };
+
+    function openModal(id) {
+      const data = projectDetails[id];
+      document.getElementById('modal-tag').textContent = data.tag;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-desc').textContent = data.desc;
+      document.getElementById('modal-role').textContent = data.role;
+      document.getElementById('modal-spec').textContent = data.spec;
+      document.getElementById('modal-tools').textContent = data.tools;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function hideModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'project-modal') hideModal();
+    }
+
+    // 8. MODAL FULL SERTIFIKAT (LIGHTBOX DEPAN & BELAKANG — 4 JPEG & 3 PNG)
+    const certData = {
+      cert1: {
+        issuer: 'PT. Sertifikasi Ketenagalistrikan Mahatma (SEKEMA) • KESDM & KAN',
+        title: 'Ketua Grup Pembangunan dan Pemasangan Pemanfaatan Tegangan Rendah',
+        no: 'No. Sertifikat: 2366.0.42.M023.07.2026 | Reg: 47296.1.2026',
+        date: 'Terbit: 02 Juli 2026 (Berlaku 3 Tahun)',
+        front: 'Ketua_Grup_Pembangunan_depan.jpeg',
+        back: 'Ketua_Grup_Pembangunan_belakang.jpeg'
+      },
+      cert2: {
+        issuer: 'PT. Sertifikasi Ketenagalistrikan Mahatma (SEKEMA) • KESDM & KAN',
+        title: 'Surveyor / Drafter Elektrikal',
+        no: 'No. Sertifikat: 2362.0.42.P012.07.2026 | Reg: 47312.1.2026',
+        date: 'Terbit: 02 Juli 2026 (Berlaku 3 Tahun)',
+        front: 'Surveyor_Drafter_Elektrikal_depan.jpeg',
+        back: 'Surveyor_Drafter_Elektrikal_belakang.jpeg'
+      },
+      cert3: {
+        issuer: 'PT. Sertifikasi Ketenagalistrikan Mahatma (SEKEMA) • KESDM & KAN',
+        title: 'Surveyor / Drafter Mekanikal',
+        no: 'No. Sertifikat: 2361.0.42.P012.07.2026 | Reg: 47311.1.2026',
+        date: 'Terbit: 02 Juli 2026 (Berlaku 3 Tahun)',
+        front: 'Surveyor_Drafter_Mekanikal_depan.jpeg',
+        back: 'Surveyor_Drafter_Mekanikal_belakang.jpeg'
+      },
+      cert4: {
+        issuer: 'Miners Education — PT Grow Mining Corp Indonesia',
+        title: 'Diklat Pra-POP (Pengawas Operasional Pertama) — Batch 31',
+        no: 'Nomor: NO.014/ME/DPPOP-YGY/VI/2025',
+        date: 'Yogyakarta, 25–26 Juni 2025',
+        front: 'Sertifikat_Diklat_Pra-POP_depan.jpeg',
+        back: 'Sertifikat_Diklat_Pra-POP_belakang.jpeg'
+      },
+      cert5: {
+        issuer: 'BPDP & Majalah Sawit Indonesia',
+        title: 'Workshop Temu UKMK dan Promosi Sawit Baik 2025',
+        no: 'Tema: Inovasi Produk Turunan Sawit Untuk Pelaku UKMK',
+        date: 'Madiun, 23–24 Mei 2025',
+        front: 'Sertifikat Workshop Temu UKMK dan Promosi Sawit.png',
+        back: null
+      },
+      cert6: {
+        issuer: 'Fakultas Teknik & HMM Universitas Merdeka Madiun',
+        title: 'Apresiasi Kegiatan Desiminasi Turbin Air Desa Kresek',
+        no: 'Nomor: 002/PP.08/SMN.TEK/XI2023',
+        date: 'Kabupaten Madiun, November 2023',
+        front: 'Sertifikat Apresiasi Kegiatan Desiminasi Turbin Air.png',
+        back: null
+      },
+      cert7: {
+        issuer: 'PT Pertamina (Persero) — Pertamuda Seed and Scale',
+        title: 'Pertamuda Workshop Series #2',
+        no: 'Peran: Peserta Workshop',
+        date: '21 September 2023',
+        front: 'Sertifikat Pertamuda Workshop Series.png',
+        back: null
+      }
+    };
+
+    let activeCert = null;
+
+    function openCertModal(certId) {
+      activeCert = certData[certId];
+      document.getElementById('cert-modal-issuer').textContent = activeCert.issuer;
+      document.getElementById('cert-modal-title').textContent = activeCert.title;
+      document.getElementById('cert-modal-no').textContent = activeCert.no;
+      document.getElementById('cert-modal-date').textContent = activeCert.date;
+
+      const switcher = document.getElementById('cert-side-switcher');
+      if (activeCert.back) {
+        switcher.classList.remove('hidden');
+        switcher.classList.add('flex');
+      } else {
+        switcher.classList.add('hidden');
+        switcher.classList.remove('flex');
+      }
+
+      switchCertSide('front');
+
+      const modal = document.getElementById('cert-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function switchCertSide(side) {
+      if (!activeCert) return;
+      const img = document.getElementById('cert-modal-img');
+      const btnFront = document.getElementById('btn-cert-front');
+      const btnBack = document.getElementById('btn-cert-back');
+
+      if (side === 'front') {
+        img.src = activeCert.front;
+        btnFront.classList.add('bg-[#FF6B00]', 'text-white', 'shadow');
+        btnFront.classList.remove('theme-elevated', 'text-sub');
+        btnBack.classList.remove('bg-[#FF6B00]', 'text-white', 'shadow');
+        btnBack.classList.add('theme-elevated', 'text-sub');
+      } else {
+        img.src = activeCert.back;
+        btnBack.classList.add('bg-[#FF6B00]', 'text-white', 'shadow');
+        btnBack.classList.remove('theme-elevated', 'text-sub');
+        btnFront.classList.remove('bg-[#FF6B00]', 'text-white', 'shadow');
+        btnFront.classList.add('theme-elevated', 'text-sub');
+      }
+    }
+
+    function hideCertModal() {
+      const modal = document.getElementById('cert-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeCertModal(e) {
+      if (e.target.id === 'cert-modal') hideCertModal();
+    }
+
+    // Tutup modal dengan tombol ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideModal();
+        hideCertModal();
+      }
+    });
+  </script>
+</body>
+</html>
